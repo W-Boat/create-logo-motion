@@ -1,6 +1,6 @@
 ---
 name: create-logo-motion
-description: 制作和维护品牌 Logo 的完整流程：用 ImageGen 探索高质量概念，将选定方案重建为真正的 SVG，制作连续平滑的品牌出场视频，并交付可复现源码与日常维护说明。用于新 Logo、字母语义变形、PNG 转 SVG、品牌动效、4K 高帧率导出、现有 Logo 动效微调和工程维护。支持可选 minimal-tech 极简科技风格及独立 Boatylab 项目预设；未选择风格时不要自动套用。
+description: 制作和维护品牌 Logo 的完整流程：用 ImageGen 探索高质量概念，将选定方案重建为真正的 SVG，制作连续平滑的品牌出场视频，并交付可复现源码与日常维护说明。用于新 Logo、字母语义变形、PNG 转 SVG、品牌动效、4K 高帧率导出、现有 Logo 动效微调和工程维护。支持可选 minimal-tech 极简科技风格及独立 Boatylab 项目预设；未选择风格时不要自动套用。支持 Logo 动效参考分析与用户私有经验数据积累，不自动将经验提升为全局规则。
 ---
 
 # Logo 设计、动效与维护
@@ -48,6 +48,10 @@ python <skill-dir>/scripts/project.py style --project /path/project --style none
 
 将 `project.json` 用作风格选择、输入与来源记录。其 `style_defaults` 是可替换的偏好快照，用户覆盖值放入 `overrides`；具体渲染参数以项目实际使用的 `config.json` 为准。切换 style 只更换偏好记录，不直接修改现有 SVG 或渲染配置。用户明确要求重新套用风格时，再按范围修改这些文件。
 
+### 用户经验读取与保存
+
+读取 [用户经验数据工作流](references/experience-data.md)。若用户未退出记录，在制作/维护前按当前项目 ID、挂载 style 和任务标签查询 `data/` 中有关记录；不读取无关项目历史。用户明确反馈、实际诊断、验证修正或阶段交付后，按该文档写入 `failure`、`critique` 或 `retrospective` 记录，区分假设、测试和用户认可。默认仅项目内复用；只有得到明确复用许可且有证据的经验才进入跨项目查询。不得自动改写通用方法或 style。只读环境使用用户授权的独立可写数据路径；无法持久化时说明，不虚称记录成功。发布 Skill 时排除真实数据。
+
 ## 4. ImageGen 概念 → 真正 SVG
 
 进入此阶段时读取 [概念与矢量工作流](references/imagegen-to-svg.md)。调用当前环境的 ImageGen 技能与内建工具，遵守实际可用参数；不要把提示词字段假装成工具参数，也不要无故切换到收费 API/CLI 路径。
@@ -60,7 +64,7 @@ python <skill-dir>/scripts/project.py style --project /path/project --style none
 
 ## 5. SVG → 连续动效
 
-读取 [动效制作](references/motion.md)。从品牌含义设计一个连贯动作，先做可播放预览，再精修关键转折。用连续时间函数直接计算帧；让位置、速度和需要时的加速度在衔接处连续。
+读取 [Logo 运动语言](references/logo-motion-language.md) 和 [动效制作](references/motion.md)。新动效设计或明确研究参考时，读取 [Logo 原片研究](references/logo-reference-analysis.md)，区分实际观察、官方说明和实现推断；不要把研究扩展成整部宣传片拆解。从品牌含义设计一个连贯动作，先做可播放预览，再精修关键转折。用连续时间函数直接计算帧；让位置、速度和需要时的加速度在衔接处连续。
 
 默认保护字形几何，优先使用遮罩、透明度、等比缩放及有限位移。对现有工程的局部修改只改相应参数或函数。沿用已确认部分，观察新动作与前后段的连接。
 
@@ -99,6 +103,10 @@ python <skill-dir>/scripts/inspect_assets.py --video /path/master.mp4 --width 38
 
 保留一个可回退的交付基线，记录本次变化及实际检查范围。更新源码包、说明和相关输出，防止视频与源码不一致。若只是记录偏好或流程，更新文档与项目记录即可，不额外渲染。
 
+## 8. 用户数据与 Skill 升级
+
+把真实失败经验、审美诊断和项目复盘留在用户 data，而不是公开规则。只有用户明确要求修改通用方法或可选 style 时才按 Skill 维护流程更新对应文档；项目参数仍留在项目内。升级时保留用户数据，干净发行包不得包含个人记录。
+
 ## 资源索引
 
 - [ImageGen 与 SVG](references/imagegen-to-svg.md)：新概念、位图转矢量时读取。
@@ -108,3 +116,7 @@ python <skill-dir>/scripts/inspect_assets.py --video /path/master.mp4 --width 38
 - [Boatylab 项目预设](references/boatylab-preset.md)：仅复用具体 Boatylab 工程时读取。
 - `assets/templates/project-maintenance.md`：写入新项目的维护说明起点；交付前补全实际入口和文件。
 - `assets/examples/boatylab/`：可复制运行的最新 Boatylab 工程，不包含大型视频二进制。
+
+- [Logo 运动语言](references/logo-motion-language.md)：选择核心动作、连续性、节奏及主次关系。
+- [Logo 原片研究](references/logo-reference-analysis.md)：Logo 参考的证据分级、片段拆解与迁移。
+- [用户经验数据](references/experience-data.md)：私人经验的记录、读取、验证、复用与迁移；`scripts/experience.py` 提供本地 CLI，`data/README.md` 说明格式。

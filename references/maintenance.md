@@ -64,7 +64,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,heigh
 
 ## 7. 维护这项 skill
 
-- 将单次项目参数留在项目配置，将可复用的视觉偏好放入可选 style，将可迁移的制作方法写回核心流程或对应 reference。
+- 将单次项目参数留在项目配置；个人失败、诊断和复盘默认写入用户 data（见 [experience-data.md](experience-data.md)）。只有明确要求更新 Skill 时，才将可复用视觉偏好放入可选 style 或将已验证的可迁移方法写回核心流程。
 - 保留 style 的显式挂载状态；新增风格不要改写其他风格，也不要使未挂载项目继承其默认值。
 - 修改示例工程时同步配置与说明，运行受影响的渲染或验证脚本；验证默认值确实产生描述中的行为。
 - 按 skill-creator 的流程验证并保存个人 skill 的更新。项目源包与 skill 各自维护，不把 skill 安装目录当作项目输出目录。

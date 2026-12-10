@@ -1,3 +1,7 @@
+# 运行时用户数据：发行包不包含任何个人经验记录
+/data/*
+!/data/README.md
+
 # Python
 __pycache__/
 *.py[cod]

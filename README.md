@@ -7,12 +7,13 @@
 [![Preview](https://img.shields.io/badge/Preview-1080p%20%C2%B7%2060fps-1F8A8A?style=flat-square)](#交付物)
 [![Master](https://img.shields.io/badge/Master-4K%20%C2%B7%20120fps-7C5BD6?style=flat-square)](#交付物)
 [![License](https://img.shields.io/badge/License-MIT-2F81F7?style=flat-square)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/W-Boat/create-logo-motion?style=flat-square&label=release&color=2EA043)](https://github.com/W-Boat/create-logo-motion/releases)
 
 **把品牌构想做成可编辑的矢量标识，再把它变成一段连贯的出场动画。**
 
 为 Codex 编写的技能：ImageGen 概念探索 → SVG 重建 → 逐帧渲染 → 源码交付。
 
-[安装](#安装到-codex) · [用法](#在-codex-中使用) · [示例工程](#示例工程boatylab) · [目录结构](#目录结构) · [技能说明](SKILL.md)
+[安装](#安装到-codex) · [用法](#在-codex-中使用) · [示例工程](#示例工程boatylab) · [经验数据](#用户经验本地私有) · [目录结构](#目录结构) · [技能说明](SKILL.md)
 
 </div>
 
@@ -27,6 +28,20 @@ Logo 项目最费时的往往不是"画一张图"，而是**图 → 矢量 → �
 | 一个品牌名和设计需求 | ImageGen 探索构图、字形与品牌意象 | 概念图与选定方向 |
 | PNG、截图或定稿图 | 用贝塞尔路径重建字形，为可动画部件设稳定 ID | 可编辑 SVG 与透明高清 PNG |
 | SVG 或现有动画工程 | 设计出场节奏，或调整已有的时间线、描线与尾效 | MP4 预览、视频母版与可复现源码 |
+
+## 五个层次
+
+方法、风格、工程和私人经验分开存放，互不污染：
+
+| 层次 | 职责 | 位置 |
+| --- | --- | --- |
+| **Core** | 通用制作流程与交付标准 | [`SKILL.md`](SKILL.md) |
+| **References** | 可迁移的 Logo 设计与动效方法 | [`references/`](references/logo-motion-language.md) |
+| **Style** | 可选审美规范与品牌实践参考 | [`styles/minimal-tech/`](styles/minimal-tech/STYLE.md) |
+| **Preset** | 具体品牌工程（Boatylab） | [`assets/examples/boatylab/`](assets/examples/boatylab/maintenance.md) |
+| **Data** | 用户自己的使用经验，默认不入库 | `data/` |
+
+挂载 style 只替换偏好默认值，preset 只复用同一个品牌工程，data 只影响当前项目——三者都不会把别人的偏好变成你的规范。
 
 ## 工作流
 
@@ -99,11 +114,42 @@ python render.py --output output/master-4k120.mp4           # 4K · 120fps
 
 参数含义、时间节点与回退方案见[工程维护手册](assets/examples/boatylab/maintenance.md)和[项目预设](references/boatylab-preset.md)。
 
+## 用户经验（本地私有）
+
+公开仓库只发布方法，不发布别人的踩坑记录。使用过程中，Agent 把**你的**反馈写进本地 `data/`，下次做同类项目时先查这些记录。
+
+| 类型 | 记什么 |
+| --- | --- |
+| `failure` | 失败原因、被否定的设计、修正方法 |
+| `critique` | 审美反馈、诊断假设、对照验证 |
+| `retrospective` | 项目复盘、有效方法、尚未解决的问题 |
+
+每条记录都区分 `hypothesis`（未验证）、`tested`（已测试）、`user-confirmed`（你明确认可）和 `rejected`（已否定）——猜测不会被当成结论。
+
+```bash
+# 新增一条（JSON 草稿格式见 data/README.md）
+python scripts/experience.py add --input record.json
+
+# 查当前项目 + 已挂载 style 的相关经验
+python scripts/experience.py list --project northline --style minimal-tech --tag motion
+
+# 显式要求时，才带出其他项目里验证过的可复用经验
+python scripts/experience.py list --project northline --include-reusable
+
+python scripts/experience.py show   --id <32 位记录 ID>
+python scripts/experience.py delete --id <32 位记录 ID>
+```
+
+- 记录默认落在 `data/records/`，已被 `.gitignore` 排除，`git status` 里不会冒出来
+- 只读环境或会话不持久时，用 `LOGO_MOTION_DATA_DIR=/writable/path` 或 `--data-dir /writable/path` 指定独立目录
+- 跨项目复用必须同时满足：`reuse_approved: true`、状态为 `tested` 或 `user-confirmed`、作用域是 `general` 或同一个 style
+- 你不想记录，直接说一声就行，不会写
+
 ## 目录结构
 
 ```text
 create-logo-motion/
-├── SKILL.md                          # 技能主流程（7 个阶段）
+├── SKILL.md                          # 技能主流程（8 个阶段）
 ├── LICENSE                           # MIT
 ├── agents/openai.yaml                # Codex 界面描述与调用策略
 ├── assets/
@@ -117,10 +163,20 @@ create-logo-motion/
 │       ├── boatylab-wave-flow.gif    # 5.2 秒预览（1280×720 · 30fps）
 │       ├── reference-before-flow.png # 流动前的静帧
 │       └── maintenance.md            # 示例工程的维护手册
-├── references/                       # 概念、动效、维护、预设四份参考
+├── data/                             # 私有经验数据（记录默认不入库）
+│   └── README.md                     # 记录格式与迁移说明
+├── references/                       # 七份方法文档
+│   ├── imagegen-to-svg.md            # 概念图 → 真矢量
+│   ├── logo-motion-language.md       # 运动语言：连续性、节奏、主次
+│   ├── logo-reference-analysis.md    # 原片研究：证据分级与拆解
+│   ├── motion.md                     # 动效实现
+│   ├── maintenance.md                # 交付与日常维护
+│   ├── experience-data.md            # 经验记录、诊断与复用边界
+│   └── boatylab-preset.md            # Boatylab 项目预设
 ├── scripts/
 │   ├── project.py                    # 初始化项目 / 切换 style
-│   └── inspect_assets.py             # SVG 与视频规格检查
+│   ├── inspect_assets.py             # SVG 与视频规格检查
+│   └── experience.py                 # 本地经验库 CLI（新增/查询/删除）
 └── styles/minimal-tech/              # 可选风格：STYLE.md + style.json
 ```
 
@@ -129,6 +185,7 @@ create-logo-motion/
 - **Python 3.10+**
 - **Cairo 动态库**（示例渲染用 `cairocffi`）
 - **FFmpeg**（编码 MP4；示例用 `libx264`）
+- **可写数据目录**（`scripts/experience.py` 只用标准库；默认 `data/`，可用 `LOGO_MOTION_DATA_DIR` 覆盖）
 
 检查交付物规格：
 
@@ -151,10 +208,13 @@ python scripts/project.py style --project ./my-brand --style minimal-tech
 | 文档 | 什么时候读 |
 | --- | --- |
 | [ImageGen 与 SVG](references/imagegen-to-svg.md) | 需要新概念、把位图转成矢量时 |
+| [Logo 运动语言](references/logo-motion-language.md) | 选核心动作、处理连续性、节奏与主次关系时 |
+| [Logo 原片研究](references/logo-reference-analysis.md) | 拆解别家 Logo 出场、区分观察与推断时 |
 | [动效实现](references/motion.md) | 设计出场节奏、描线与尾段流动时 |
 | [日常维护](references/maintenance.md) | 交付、版本变更、回退时 |
+| [用户经验数据](references/experience-data.md) | 记录反馈、做审美诊断、判断能否跨项目复用时 |
 | [Boatylab 预设](references/boatylab-preset.md) | 复用或继续打磨 Boatylab 工程时 |
-| [minimal-tech](styles/minimal-tech/STYLE.md) | 需要极简科技风格默认值时 |
+| [minimal-tech](styles/minimal-tech/STYLE.md) | 需要极简科技风格默认值与品牌实践参考时 |
 
 ## 许可
 
@@ -168,6 +228,6 @@ python scripts/project.py style --project ./my-brand --style minimal-tech
 
 **Powered by [Boatylab](references/boatylab-preset.md)** — 帆船字标、尾波时间线与这套克制风格，都在 Boatylab 品牌工程里被打磨过一遍。
 
-<sub>由 [W-Boat](https://github.com/W-Boat) 维护 · [MIT 许可](LICENSE) · 欢迎 issue 与 PR</sub>
+<sub>v1.0.0 · 由 [W-Boat](https://github.com/W-Boat) 维护 · [MIT 许可](LICENSE) · 欢迎 issue 与 PR</sub>
 
 </div>

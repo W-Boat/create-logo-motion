@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import tempfile
+import uuid
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -50,6 +51,7 @@ def initialize(args):
     manifest = {
         "schema_version": 1,
         "project_type": "logo-motion",
+        "project_id": uuid.uuid4().hex,
         "brand": brand,
         "preset": args.preset,
         "state": "brief",
