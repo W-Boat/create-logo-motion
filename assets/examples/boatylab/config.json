@@ -1,0 +1,93 @@
+{
+  "width": 3840,
+  "height": 2160,
+  "fps": 120,
+  "duration": 5.2,
+  "hold_time": 1.6833333333333333,
+  "wave_left": 780.5,
+  "wave_right": 969,
+  "initial_scale": 1.1,
+  "final_scale": 0.635,
+  "depart": [
+    0.67,
+    1.66
+  ],
+  "intro": [
+    0,
+    0.19
+  ],
+  "sail_reveal": [
+    0.17,
+    0.83
+  ],
+  "wave_morph": [
+    0.06,
+    0.88
+  ],
+  "letters_sweep": [
+    0.67,
+    1.67
+  ],
+  "letters_opacity": [
+    0.67,
+    1.04
+  ],
+  "sail_opacity": [
+    0.17,
+    0.39
+  ],
+  "sail_lift": 8,
+  "wave_ripple": 4.4,
+  "background_edge": [
+    7,
+    9,
+    13
+  ],
+  "background_lift": [
+    5,
+    6,
+    8
+  ],
+  "pearl_top": [
+    248,
+    249,
+    251
+  ],
+  "pearl_bottom": [
+    225,
+    229,
+    237
+  ],
+  "wave_top": [
+    193,
+    229,
+    249
+  ],
+  "wave_bottom": [
+    140,
+    184,
+    230
+  ],
+  "threads": 4,
+  "preset": "ultrafast",
+  "crf": 14,
+  "wake_start": 1.82,
+  "wake_duration": 1.55,
+  "wake_color": [
+    153,
+    202,
+    235
+  ],
+  "wake_half_width": 600,
+  "wake_y": 678,
+  "wake_height": 10,
+  "wake_core": 1.15,
+  "wake_glow": 3.9,
+  "wake_final_strength": 0.62,
+  "wake_center_x": 960,
+  "wake_draw_feather": 1.5,
+  "wake_flow_start": 4.2,
+  "wake_flow_ramp": 0.28,
+  "wake_flow_speed": 180,
+  "wake_flow_strength": 1.0
+}

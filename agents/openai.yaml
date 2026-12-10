@@ -1,0 +1,13 @@
+interface:
+  display_name: Logo 设计、动效与维护
+  short_description: 从 AI 概念图到 SVG、品牌动效与可维护源码，支持可选风格挂载
+  default_prompt: 用 $create-logo-motion 帮我完成 Logo 概念、SVG、品牌视频与维护源码，按项目选择是否挂载风格。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

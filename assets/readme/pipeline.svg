@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="工作流：ImageGen 概念 → SVG 重建 → 动效渲染 → 交付">
+  <title>Create Logo Motion 工作流</title>
+  <defs>
+    <linearGradient id="pl-bg" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#080B11"/>
+      <stop offset="1" stop-color="#0C1219"/>
+    </linearGradient>
+    <radialGradient id="pl-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#99CAEB" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#0C1219" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pl-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D7EEFF"/>
+      <stop offset="1" stop-color="#6FA8D6"/>
+    </linearGradient>
+    <linearGradient id="pl-topline" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#99CAEB" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#99CAEB" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#99CAEB" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="pl-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+    <marker id="pl-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1.2 6.4 4 0 6.8" fill="none" stroke="#99CAEB" stroke-opacity="0.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="200" rx="22" fill="url(#pl-bg)"/>
+  <rect width="1000" height="200" rx="22" fill="url(#pl-grid)"/>
+  <circle cx="900" cy="10" r="300" fill="url(#pl-glow)"/>
+  <rect x="18" y="0" width="964" height="2" fill="url(#pl-topline)"/>
+
+  <g font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" text-anchor="middle">
+    <g stroke="#99CAEB" stroke-opacity="0.34" stroke-width="1.3" stroke-dasharray="5 7">
+      <path d="M158 74H352" marker-end="url(#pl-arrow)"/>
+      <path d="M408 74H602" marker-end="url(#pl-arrow)"/>
+      <path d="M658 74H852" marker-end="url(#pl-arrow)"/>
+    </g>
+
+    <g>
+      <circle cx="130" cy="74" r="22" fill="#99CAEB" fill-opacity="0.08" stroke="#99CAEB" stroke-opacity="0.45"/>
+      <text x="130" y="79" font-size="13" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#BFE2F8">01</text>
+      <text x="130" y="134" font-size="18" font-weight="600" fill="#F4F6FA">ImageGen</text>
+      <text x="130" y="158" font-size="13.5" fill="#8C9CB2">构图 · 字形 · 意象</text>
+    </g>
+    <g>
+      <circle cx="380" cy="74" r="22" fill="#99CAEB" fill-opacity="0.08" stroke="#99CAEB" stroke-opacity="0.45"/>
+      <text x="380" y="79" font-size="13" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#BFE2F8">02</text>
+      <text x="380" y="134" font-size="18" font-weight="600" fill="#F4F6FA">Vector SVG</text>
+      <text x="380" y="158" font-size="13.5" fill="#8C9CB2">贝塞尔真矢量</text>
+    </g>
+    <g>
+      <circle cx="630" cy="74" r="22" fill="#99CAEB" fill-opacity="0.08" stroke="#99CAEB" stroke-opacity="0.45"/>
+      <text x="630" y="79" font-size="13" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#BFE2F8">03</text>
+      <text x="630" y="134" font-size="18" font-weight="600" fill="#F4F6FA">Motion</text>
+      <text x="630" y="158" font-size="13.5" fill="#8C9CB2">逐帧 60 / 120 fps</text>
+    </g>
+    <g>
+      <circle cx="880" cy="74" r="22" fill="#99CAEB" fill-opacity="0.14" stroke="url(#pl-accent)" stroke-opacity="0.8"/>
+      <text x="880" y="79" font-size="13" font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#D7EEFF">04</text>
+      <text x="880" y="134" font-size="18" font-weight="600" fill="#FFFFFF">Delivery</text>
+      <text x="880" y="158" font-size="13.5" fill="#9FB3C8">预览 · 母版 · 源码</text>
+    </g>
+  </g>
+</svg>

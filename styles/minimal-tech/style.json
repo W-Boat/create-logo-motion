@@ -1,0 +1,52 @@
+{
+  "id": "minimal-tech",
+  "version": "1.0.0",
+  "label": "极简科技 · 克制、圆润、精细",
+  "defaults": {
+    "design": {
+      "typography": {
+        "category_preference": "rounded-geometric-sans",
+        "case_preference": "lowercase",
+        "case_policy": "preference-only; preserve requested spelling and existing wordmark",
+        "weight_preference": "medium-to-semibold",
+        "counter_policy": "open, readable counters and balanced negative space",
+        "spacing_policy": "optical kerning and optical centering",
+        "letter_customization": "one semantic modification when useful; preserve word legibility",
+        "font_name": null
+      },
+      "palette": {
+        "background": "#0B0E14",
+        "foreground": "#F4F6FA",
+        "accent": "#99CAEB",
+        "accent_enabled": false,
+        "accent_policy": "enable sparingly only when brand semantics or user intent supports it",
+        "existing_brand_colors_take_precedence": true
+      },
+      "geometry": {
+        "curvature": "softly rounded, deliberate tangent continuity",
+        "proportions": "balanced optical weight and generous negative space",
+        "depth": "subtle tonal layering when useful; clean silhouette first",
+        "subject": null,
+        "monochrome_required_for_review": true,
+        "preserve_approved_outline": true
+      }
+    },
+    "motion": {
+      "language": "restrained, continuous, semantically motivated",
+      "timing_principles": [
+        "connect stages smoothly",
+        "give the settled mark time to read",
+        "keep motion visible without extra spectacle"
+      ],
+      "transform_policy": "uniform scale and controlled translation; preserve logo proportions",
+      "tail_policy": "off unless user intent or project semantics explicitly calls for draw-hold or draw-flow",
+      "avoid_by_default": [
+        "isolated opening light point",
+        "abrupt layer reveals",
+        "slide-like disconnected transitions",
+        "squash and stretch of the wordmark",
+        "excessive glow or repetitive bounce"
+      ]
+    }
+  }
+}

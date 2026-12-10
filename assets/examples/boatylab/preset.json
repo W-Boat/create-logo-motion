@@ -1,0 +1,15 @@
+{
+  "preset": "boatylab",
+  "brand": "boatylab",
+  "status": "latest-delivered",
+  "style": "minimal-tech",
+  "recorded_on": "2026-12-10",
+  "render_entry": "render.py",
+  "render_config": "config.json",
+  "source_svg": "assets/boatylab-rebuilt-white.svg",
+  "checksums": {
+    "render.py": "241c26e34129f0ed5414a6c67448ddaa318e23f7ee28f69b4f396294c9c02135",
+    "config.json": "abe71dc1fae9d87ee9868c60eb8b705ae29799840801c7e531589397e71a2150",
+    "assets/boatylab-rebuilt-white.svg": "30ec6fefc85419cc781a336582034751f8e480a49377b8c40381b5e5f90f8900"
+  }
+}
